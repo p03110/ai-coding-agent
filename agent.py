@@ -28,18 +28,18 @@ def write_file(filepath, content):
 # --- 2. The Mock LLM Simulator Execution Loop ---
 def run_mock_agent(user_request):
     print("Starting AI Coding Agent Loop (Mock Simulator Mode)...")
-    time.sleep(1.5)
+    time.sleep(1.3)
 
     # --- Iteration 1: Discovery ---
-    print(f"\n Agent Thought:\nI need to improve the notes application to organize and search notes. Let me first read the existing Note database model to see how data is stored.")
+    print("\n[INFO] Starting discovery phase. Inspecting target codebase structure...")
     time.sleep(2)
     print(" Tool Invocation -> read_file({'filepath': 'app/models/note.model.js'})")
     note_schema = read_file("app/models/note.model.js")
-    time.sleep(1)
+    time.sleep(0.8)
 
     # --- Iteration 2: Planning & Modification ---
-    print(f"\n Agent Thought:\nI see the note model. To let users organize notes, I will modify the schema to add a 'tags' array field. I will rewrite 'app/models/note.model.js'.")
-    time.sleep(2.5)
+    print("\n[PLAN] Found note schema. Appending native 'tags' array to handle category filters cleanly.")
+    time.sleep(1.6)
     
     updated_schema = """const mongoose = require('mongoose');
 
@@ -56,17 +56,17 @@ module.exports = mongoose.model('Note', NoteSchema);
     print(" Tool Invocation -> write_file({'filepath': 'app/models/note.model.js', 'content': '...'})")
     result = write_file("app/models/note.model.js", updated_schema)
     print(f"↳ {result}")
-    time.sleep(1.5)
+    time.sleep(1.2)
 
     # --- Iteration 3: Adding Search Route ---
-    print(f"\n Agent Thought:\nNow I must update the controllers to allow searching notes by their title, content, or tags. I will inspect the controller file.")
-    time.sleep(2)
+    print("\n[PLAN] Injecting request parameter parsing updates into controller lifecycles...")
+    time.sleep(2.1)
     print(" Tool Invocation -> read_file({'filepath': 'app/controllers/note.controller.js'})")
     controller_content = read_file("app/controllers/note.controller.js")
-    time.sleep(1.5)
+    time.sleep(1.7)
 
-    print(f"\n Agent Thought:\nI will now write a search endpoint handler inside the controller file to support searching across the new tags property.")
-    time.sleep(2)
+    print("\nWriting a search endpoint handler inside the controller file to support searching across the new tags property.")
+    time.sleep(1.9)
     
     # We simulate modifying the controller file to keep things robust
     print(" Tool Invocation -> write_file({'filepath': 'app/controllers/note.controller.js', 'content': '...'})")
@@ -81,7 +81,7 @@ module.exports = mongoose.model('Note', NoteSchema);
     time.sleep(2)
 
     # --- Iteration 4: Complete ---
-    print("\n Agent completed the task!")
+    print("\n Executiob cycle completed.")
     print("\n Final Summary:\nI have successfully improved the application! I updated 'note.model.js' to add a structural 'tags' field and injected tag processing into the request controller lifecycle. Users can now tag, categorize, and safely structure their search criteria.")
 
 if __name__ == "__main__":
